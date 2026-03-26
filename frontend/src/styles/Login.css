@@ -1,0 +1,253 @@
+.auth-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.auth-modal.signup-modal {
+  max-width: 520px;
+}
+
+.auth-header {
+  margin-bottom: 24px;
+}
+
+.auth-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 8px 0;
+}
+
+.auth-header p {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #444;
+}
+
+.form-field label .required {
+  color: #dc3545;
+}
+
+.form-field input,
+.form-field select {
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: #fff;
+  color: #333;
+  height: 46px;
+  box-sizing: border-box;
+}
+
+.form-field select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: #0740f1;
+  box-shadow: 0 0 0 3px rgba(7, 64, 241, 0.1);
+}
+
+.form-field input::placeholder {
+  color: #aaa;
+}
+
+.form-field input:disabled,
+.form-field select:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  background: #fff5f5;
+  color: #dc3545;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border: 1px solid #ffdddd;
+}
+
+.auth-success {
+  background: #f0fff4;
+  color: #28a745;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border: 1px solid #c3e6cb;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #0740f1 0%, #0429a1 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.auth-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(7, 64, 241, 0.3);
+}
+
+.auth-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.auth-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.auth-footer .link-btn {
+  background: none;
+  border: none;
+  color: #0740f1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.auth-footer .link-btn:hover {
+  color: #0429a1;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .auth-modal {
+    padding: 24px;
+    margin: 16px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .auth-header h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Dark Mode */
+html.dark-mode .auth-modal {
+  background: #1a1a2e;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+html.dark-mode .auth-header h2 {
+  color: #fff;
+}
+
+html.dark-mode .auth-header p {
+  color: #aaa;
+}
+
+html.dark-mode .form-field label {
+  color: #ccc;
+}
+
+html.dark-mode .form-field input,
+html.dark-mode .form-field select {
+  background: #2a2a3e;
+  border-color: #444;
+  color: #fff;
+}
+
+html.dark-mode .form-field input::placeholder {
+  color: #777;
+}
+
+html.dark-mode .form-field select {
+  background: #2a2a3e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23aaa' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+
+html.dark-mode .form-field input:focus,
+html.dark-mode .form-field select:focus {
+  border-color: #5a8dff;
+  box-shadow: 0 0 0 3px rgba(90, 141, 255, 0.2);
+}
+
+html.dark-mode .form-field input:disabled,
+html.dark-mode .form-field select:disabled {
+  background: #252538;
+}
+
+html.dark-mode .auth-error {
+  background: #3d1f1f;
+  border-color: #6b3a3a;
+  color: #ff6b6b;
+}
+
+html.dark-mode .auth-success {
+  background: #1f3d2a;
+  border-color: #3a6b4a;
+  color: #6bff8a;
+}
+
+html.dark-mode .auth-footer {
+  color: #aaa;
+}
+
+html.dark-mode .auth-footer .link-btn {
+  color: #5a8dff;
+}
+
+html.dark-mode .auth-footer .link-btn:hover {
+  color: #82a8ff;
+}
+
+html.dark-mode .close-btn {
+  color: #aaa;
+}
+
+html.dark-mode .close-btn:hover {
+  color: #fff;
+}

@@ -1,0 +1,44 @@
+/* Global styles for App */
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0740F1 0%, #0051cc 100%);
+  color: white;
+  text-align: center;
+}
+
+.dashboard h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+.dashboard p {
+  font-size: 1.3em;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.dashboard button {
+  padding: 12px 30px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  color: white;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dashboard button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+

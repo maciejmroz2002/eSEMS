@@ -1,0 +1,249 @@
+[
+{
+  "model": "core.user",
+  "pk": 1,
+  "fields": {
+    "password": "",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "FirstUser",
+    "first_name": "first",
+    "last_name": "user",
+    "email": "first@aspira.hr",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-13T12:10:14.912Z",
+    "role": "admin",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$qL5L3imccNj93ma3DnhPfO$2ZCk9dmVuTW+AWAXQ4/orbmaY4cv8XmGyAcEbUQ2jtk=",
+    "last_login": "2026-01-13T15:21:04.205Z",
+    "is_superuser": true,
+    "username": "NikolaTesla",
+    "first_name": "",
+    "last_name": "",
+    "email": "nikola.tesla@aspira.hr",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-01-13T15:20:20.932Z",
+    "role": "viewer",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$m7jqlamJxWOXOBrMgsl2z1$oGqZgapdH310hJq9yMYlpotO7Empz8xsVwQd0wJT88o=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@sems.local",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-01-13T15:24:31.580Z",
+    "role": "admin",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$Kue0AePVgt4h0ue7j8IzBY$JSu16cRMCwAwqU9gpPwCSnm6HCkCdL75mbwSgNWKYLM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "organizer1",
+    "first_name": "",
+    "last_name": "",
+    "email": "organizer1@sems.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-13T15:24:32.350Z",
+    "role": "organizer",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$LPbELSqyNvFsd8jFu8aIS3$Q0e0v7gmemfmgGF7y33uM9pyeKcvnB1ThNQYjUMEw0Y=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "judge1",
+    "first_name": "",
+    "last_name": "",
+    "email": "judge1@sems.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-13T15:24:33.135Z",
+    "role": "judge",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$kN4O58xEyej93ewHMpxzZM$BhvxrajyoKPxec1s99+1CAEATKgT4v+ZANmUFv/ab9A=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "teamleader1",
+    "first_name": "",
+    "last_name": "",
+    "email": "teamleader1@sems.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-13T15:24:33.918Z",
+    "role": "team_leader",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$rJtGMKbAlvZ4XXBmguPCuH$HTMOhSrfvndtiKxVCAXGj9mbGZATzmMWr08ZzYGJacE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "player1",
+    "first_name": "",
+    "last_name": "",
+    "email": "player1@sems.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-13T15:24:34.686Z",
+    "role": "player",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$v79gSEZfGWHDsuei9CSTWq$qKYlVrqvVAE5JZJ9m25wTj1eYMVKysK4Eq9vP20Cct8=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "viewer1",
+    "first_name": "",
+    "last_name": "",
+    "email": "viewer1@sems.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-13T15:24:35.438Z",
+    "role": "viewer",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.sport",
+  "pk": 1,
+  "fields": {
+    "name": "Test"
+  }
+},
+{
+  "model": "core.sport",
+  "pk": 2,
+  "fields": {
+    "name": "Football"
+  }
+},
+{
+  "model": "core.sport",
+  "pk": 3,
+  "fields": {
+    "name": "Basketball"
+  }
+},
+{
+  "model": "core.sport",
+  "pk": 4,
+  "fields": {
+    "name": "Tennis"
+  }
+},
+{
+  "model": "core.sport",
+  "pk": 5,
+  "fields": {
+    "name": "Volleyball"
+  }
+},
+{
+  "model": "core.sport",
+  "pk": 6,
+  "fields": {
+    "name": "Swimming"
+  }
+},
+{
+  "model": "events.event",
+  "pk": 1,
+  "fields": {
+    "name": "Summer Cup 2026",
+    "date": "2026-02-12",
+    "time": null,
+    "location": "City Stadium",
+    "sport": 2,
+    "category": "Senior",
+    "organizer": 4
+  }
+},
+{
+  "model": "events.tournament",
+  "pk": 1,
+  "fields": {
+    "name": "Main Tournament",
+    "event": 1
+  }
+},
+{
+  "model": "teams.team",
+  "pk": 1,
+  "fields": {
+    "name": "FC Barcelona",
+    "sport": 2
+  }
+},
+{
+  "model": "teams.team",
+  "pk": 2,
+  "fields": {
+    "name": "Real Madrid",
+    "sport": 2
+  }
+},
+{
+  "model": "teams.team",
+  "pk": 3,
+  "fields": {
+    "name": "Manchester United",
+    "sport": 2
+  }
+},
+{
+  "model": "teams.team",
+  "pk": 4,
+  "fields": {
+    "name": "Bayern Munich",
+    "sport": 2
+  }
+}
+]

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>eSEMS Admin</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        background: #1a1a2e;
+        color: #eee;
+        padding: 20px;
+      }
+      h1 {
+        color: #00d4ff;
+        margin-bottom: 20px;
+      }
+      h2 {
+        color: #ff6b6b;
+        margin: 20px 0 10px;
+        font-size: 1.2em;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: #16213e;
+        border-radius: 10px;
+        padding: 20px;
+      }
+      .card h3 {
+        color: #00d4ff;
+        margin-bottom: 15px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 8px 16px;
+        background: #0f3460;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        margin: 5px 5px 5px 0;
+        border: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: #00d4ff;
+        color: #000;
+      }
+      .btn-success {
+        background: #00b894;
+      }
+      .btn-danger {
+        background: #d63031;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #0f3460;
+      }
+      th {
+        background: #0f3460;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+        background: #0f3460;
+        border: 1px solid #00d4ff;
+        color: #fff;
+        border-radius: 5px;
+      }
+      .loading {
+        color: #888;
+      }
+      .status-pending {
+        color: #ffc107;
+      }
+      .status-approved {
+        color: #00b894;
+      }
+      .endpoints {
+        background: #0f3460;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+      }
+      .endpoints a {
+        color: #00d4ff;
+        margin-right: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>eSEMS Admin Dashboard</h1>
+
+      <div class="endpoints">
+        <strong>API Reference (click to open in DRF browser):</strong>
+        <details open style="margin-top: 10px;">
+          <summary style="cursor: pointer; color: #00d4ff;">📋 All Endpoints</summary>
+          <table style="margin-top: 10px; font-size: 0.9em;">
+            <tr><th>Resource</th><th>List (GET/POST)</th><th>Detail (GET/PUT/DELETE)</th><th>Special Actions</th></tr>
+            <tr>
+              <td>Sports</td>
+              <td><a href="/api/sports/">/api/sports/</a></td>
+              <td><a href="/api/sports/1/">/api/sports/1/</a></td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>Users</td>
+              <td><a href="/api/users/">/api/users/</a></td>
+              <td><a href="/api/users/1/">/api/users/1/</a></td>
+              <td>?role=admin</td>
+            </tr>
+            <tr>
+              <td>Events</td>
+              <td><a href="/api/events/">/api/events/</a></td>
+              <td><a href="/api/events/1/">/api/events/1/</a></td>
+              <td><a href="/api/events/?upcoming=true">?upcoming=true</a></td>
+            </tr>
+            <tr>
+              <td>Teams</td>
+              <td><a href="/api/teams/">/api/teams/</a></td>
+              <td><a href="/api/teams/1/">/api/teams/1/</a></td>
+              <td>?sport=1&name=...</td>
+            </tr>
+            <tr>
+              <td>Players</td>
+              <td><a href="/api/players/">/api/players/</a></td>
+              <td><a href="/api/players/1/">/api/players/1/</a></td>
+              <td>?team=1</td>
+            </tr>
+            <tr>
+              <td>Registrations</td>
+              <td><a href="/api/registrations/">/api/registrations/</a></td>
+              <td><a href="/api/registrations/1/">/api/registrations/1/</a></td>
+              <td>?event=1&status=pending</td>
+            </tr>
+            <tr>
+              <td>Tournaments</td>
+              <td><a href="/api/tournaments/">/api/tournaments/</a></td>
+              <td><a href="/api/tournaments/1/">/api/tournaments/1/</a></td>
+              <td><a href="/api/tournaments/1/standings/">/standings/</a></td>
+            </tr>
+            <tr>
+              <td>Matches</td>
+              <td><a href="/api/matches/">/api/matches/</a></td>
+              <td><a href="/api/matches/1/">/api/matches/1/</a></td>
+              <td><a href="/api/matches/1/verify/">/verify/</a> (POST)</td>
+            </tr>
+            <tr>
+              <td>Standings</td>
+              <td><a href="/api/standings/">/api/standings/</a></td>
+              <td><a href="/api/standings/1/">/api/standings/1/</a></td>
+              <td>?tournament=1</td>
+            </tr>
+            <tr>
+              <td>Notifications</td>
+              <td><a href="/api/notifications/">/api/notifications/</a></td>
+              <td><a href="/api/notifications/1/">/api/notifications/1/</a></td>
+              <td><a href="/api/notifications/1/mark_read/">/mark_read/</a></td>
+            </tr>
+            <tr style="background: #1a3a5c;">
+              <td colspan="4" style="color: #00d4ff; font-weight: bold;">🔐 Authentication</td>
+            </tr>
+            <tr>
+              <td>Register</td>
+              <td><a href="/api/auth/register/">/api/auth/register/</a></td>
+              <td>-</td>
+              <td>POST only (username, email, password)</td>
+            </tr>
+            <tr>
+              <td>Login (Token)</td>
+              <td><a href="/api/auth/token/">/api/auth/token/</a></td>
+              <td>-</td>
+              <td>POST (username, password) → JWT tokens</td>
+            </tr>
+            <tr>
+              <td>Refresh Token</td>
+              <td><a href="/api/auth/token/refresh/">/api/auth/token/refresh/</a></td>
+              <td>-</td>
+              <td>POST (refresh) → new access token</td>
+            </tr>
+          </table>
+          <p style="margin-top: 10px; color: #888; font-size: 0.85em;">
+            <strong>Tip:</strong> Detail URLs (with ID) support PUT/PATCH for update and DELETE for removal.
+          </p>
+        </details>
+        <a href="/admin/" style="display: inline-block; margin-top: 10px;">🔧 Django Admin</a>
+      </div>
+
+      <div class="grid">
+        <!-- Sports Card -->
+        <div class="card">
+          <h3>Sports</h3>
+          <form id="sportForm">
+            <input
+              type="text"
+              id="sportName"
+              placeholder="Sport name"
+              required
+            />
+            <button type="submit" class="btn btn-success">Add Sport</button>
+          </form>
+          <table id="sportsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody class="loading">
+              <tr>
+                <td colspan="3">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Events Card -->
+        <div class="card">
+          <h3>Events</h3>
+          <form id="eventForm">
+            <input
+              type="text"
+              id="eventName"
+              placeholder="Event name"
+              required
+            />
+            <input type="date" id="eventDate" required />
+            <input
+              type="text"
+              id="eventLocation"
+              placeholder="Location"
+              required
+            />
+            <select id="eventSport" required></select>
+            <button type="submit" class="btn btn-success">Add Event</button>
+          </form>
+          <table id="eventsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Date</th>
+                <th>Sport</th>
+              </tr>
+            </thead>
+            <tbody class="loading">
+              <tr>
+                <td colspan="4">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Teams Card -->
+        <div class="card">
+          <h3>Teams</h3>
+          <form id="teamForm">
+            <input type="text" id="teamName" placeholder="Team name" required />
+            <select id="teamSport" required></select>
+            <button type="submit" class="btn btn-success">Add Team</button>
+          </form>
+          <table id="teamsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Sport</th>
+                <th>Players</th>
+              </tr>
+            </thead>
+            <tbody class="loading">
+              <tr>
+                <td colspan="4">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Matches Card -->
+        <div class="card">
+          <h3>Matches</h3>
+          <table id="matchesTable">
+            <thead>
+              <tr>
+                <th>Teams</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody class="loading">
+              <tr>
+                <td colspan="4">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API = "/api";
+
+      // Fetch and display data
+      async function loadData() {
+        try {
+          // Load sports
+          const sports = await fetch(`${API}/sports/`).then((r) => r.json());
+          displaySports(sports.results || sports);
+          populateSportSelects(sports.results || sports);
+
+          // Load events
+          const events = await fetch(`${API}/events/`).then((r) => r.json());
+          displayEvents(events.results || events);
+
+          // Load teams
+          const teams = await fetch(`${API}/teams/`).then((r) => r.json());
+          displayTeams(teams.results || teams);
+
+          // Load matches
+          const matches = await fetch(`${API}/matches/`).then((r) => r.json());
+          displayMatches(matches.results || matches);
+        } catch (e) {
+          console.error("Error loading data:", e);
+        }
+      }
+
+      function displaySports(sports) {
+        const tbody = document.querySelector("#sportsTable tbody");
+        tbody.innerHTML = sports.length
+          ? sports
+              .map(
+                (s) => `
+                <tr>
+                    <td>${s.id}</td>
+                    <td>${s.name}</td>
+                    <td><button class="btn btn-danger" onclick="deleteSport(${s.id})">Delete</button></td>
+                </tr>
+            `
+              )
+              .join("")
+          : '<tr><td colspan="3">No sports</td></tr>';
+      }
+
+      function displayEvents(events) {
+        const tbody = document.querySelector("#eventsTable tbody");
+        tbody.innerHTML = events.length
+          ? events
+              .map(
+                (e) => `
+                <tr>
+                    <td>${e.id}</td>
+                    <td>${e.name}</td>
+                    <td>${e.date}</td>
+                    <td>${e.sport_name || e.sport}</td>
+                </tr>
+            `
+              )
+              .join("")
+          : '<tr><td colspan="4">No events</td></tr>';
+      }
+
+      function displayTeams(teams) {
+        const tbody = document.querySelector("#teamsTable tbody");
+        tbody.innerHTML = teams.length
+          ? teams
+              .map(
+                (t) => `
+                <tr>
+                    <td>${t.id}</td>
+                    <td>${t.name}</td>
+                    <td>${t.sport_name || t.sport}</td>
+                    <td>${t.player_count || 0}</td>
+                </tr>
+            `
+              )
+              .join("")
+          : '<tr><td colspan="4">No teams</td></tr>';
+      }
+
+      function displayMatches(matches) {
+        const tbody = document.querySelector("#matchesTable tbody");
+        tbody.innerHTML = matches.length
+          ? matches
+              .map(
+                (m) => `
+                <tr>
+                    <td>${m.team1_name || m.team1} vs ${
+                  m.team2_name || m.team2
+                }</td>
+                    <td>${m.t1_score ?? "-"} : ${m.t2_score ?? "-"}</td>
+                    <td class="status-${m.status}">${m.status}</td>
+                    <td>${
+                      m.status === "pending"
+                        ? `<button class="btn btn-success" onclick="verifyMatch(${m.id})">Verify</button>`
+                        : ""
+                    }</td>
+                </tr>
+            `
+              )
+              .join("")
+          : '<tr><td colspan="4">No matches</td></tr>';
+      }
+
+      function populateSportSelects(sports) {
+        const options = sports
+          .map((s) => `<option value="${s.id}">${s.name}</option>`)
+          .join("");
+        document.getElementById("eventSport").innerHTML =
+          '<option value="">Select sport</option>' + options;
+        document.getElementById("teamSport").innerHTML =
+          '<option value="">Select sport</option>' + options;
+      }
+
+      // Form handlers
+      document.getElementById("sportForm").onsubmit = async (e) => {
+        e.preventDefault();
+        await fetch(`${API}/sports/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("sportName").value,
+          }),
+        });
+        document.getElementById("sportName").value = "";
+        loadData();
+      };
+
+      document.getElementById("teamForm").onsubmit = async (e) => {
+        e.preventDefault();
+        await fetch(`${API}/teams/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("teamName").value,
+            sport: document.getElementById("teamSport").value,
+          }),
+        });
+        document.getElementById("teamName").value = "";
+        loadData();
+      };
+
+      document.getElementById("eventForm").onsubmit = async (e) => {
+        e.preventDefault();
+        // Note: organizer would need to be set from logged-in user
+        await fetch(`${API}/events/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("eventName").value,
+            date: document.getElementById("eventDate").value,
+            location: document.getElementById("eventLocation").value,
+            sport: document.getElementById("eventSport").value,
+            organizer: 1, // TODO: get from auth
+          }),
+        });
+        document.getElementById("eventName").value = "";
+        loadData();
+      };
+
+      async function deleteSport(id) {
+        if (confirm("Delete this sport?")) {
+          await fetch(`${API}/sports/${id}/`, { method: "DELETE" });
+          loadData();
+        }
+      }
+
+      async function verifyMatch(id) {
+        await fetch(`${API}/matches/${id}/verify/`, { method: "POST" });
+        loadData();
+      }
+
+      // Initial load
+      loadData();
+    </script>
+  </body>
+</html>
